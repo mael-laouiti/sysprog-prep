@@ -34,13 +34,18 @@ div[data-testid="stAlert"] {{ border-radius: 6px; }}
 """
 
 # Tab inserts 2 spaces, Shift+Tab dedents, inside any textarea (code answers).
-# Uses the native value setter so React picks up the change via the input event.
+# Must be injected via st.components.v1.html: st.markdown strips <script> tags.
+# components.html renders in a same-origin iframe, so we attach the listener
+# to parent.document where the app textareas live. The native value setter +
+# input event make the React-controlled st.text_area pick up the change.
 TAB_INDENT_JS = """
 <script>
 (function () {
-  if (window.__tabIndentInstalled) return;
-  window.__tabIndentInstalled = true;
-  document.addEventListener('keydown', function (e) {
+  var doc = window.parent.document;
+  if (doc.__tabIndentInstalled) return;
+  doc.__tabIndentInstalled = true;
+  var NL = String.fromCharCode(10);
+  doc.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab') return;
     var el = e.target;
     if (!el || el.tagName !== 'TEXTAREA') return;
@@ -49,7 +54,7 @@ TAB_INDENT_JS = """
     var val = el.value;
     var newVal, caret;
     if (e.shiftKey) {
-      var lineStart = val.lastIndexOf('\\n', start - 1) + 1;
+      var lineStart = val.lastIndexOf(NL, start - 1) + 1;
       var remove = val.slice(lineStart, lineStart + 2) === '  ' ? 2 : (val[lineStart] === ' ' ? 1 : 0);
       newVal = val.slice(0, lineStart) + val.slice(lineStart + remove);
       caret = Math.max(lineStart, start - remove);
@@ -57,7 +62,7 @@ TAB_INDENT_JS = """
       newVal = val.slice(0, start) + '  ' + val.slice(end);
       caret = start + 2;
     }
-    var setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+    var setter = Object.getOwnPropertyDescriptor(window.parent.HTMLTextAreaElement.prototype, 'value').set;
     setter.call(el, newVal);
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.selectionStart = el.selectionEnd = caret;
@@ -343,7 +348,8 @@ def results_screen():
 def main():
     st.set_page_config(page_title="ITS8020 Study App", page_icon="❄", layout="centered")
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
-    st.markdown(TAB_INDENT_JS, unsafe_allow_html=True)
+    import streamlit.components.v1 as components
+    components.html(TAB_INDENT_JS, height=0, width=0)
     if "bank" not in st.session_state:
         st.session_state.bank = load_bank()
     if "phase" not in st.session_state:
