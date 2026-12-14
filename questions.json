@@ -1,0 +1,1852 @@
+{
+  "meta": {
+    "course": "ITS8020 System Programming (C / Rust)",
+    "default_session_length": 20,
+    "type_mix": {
+      "mcq": 0.45,
+      "multi": 0.15,
+      "fill_blanks": 0.2,
+      "spot_bug": 0.1,
+      "write_code": 0.1
+    },
+    "sources": [
+      "materials/its8020-c-essentials-exam-notes.md",
+      "materials/its8020-rust-essentials-exam-notes.md",
+      "materials/its8020-practice-exam-#1-c-+-rust.md",
+      "materials/*.webp (previous exam screenshots)"
+    ]
+  },
+  "questions": [
+    {
+      "id": "c-lang-01",
+      "topic": "C: language characteristics",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "Which of the following does C NOT have?",
+      "code": null,
+      "options": [
+        "Classes and inheritance",
+        "Static typing",
+        "Preprocessor macros",
+        "Structured control flow"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: C has no classes, inheritance, polymorphism, exceptions, closures, generics or overloading.",
+        "Wrong: C is statically typed; every variable has a compile-time type.",
+        "Wrong: the preprocessor (macros, #include, #define) is a core part of C.",
+        "Wrong: if/else, loops and switch are the structured control flow of C."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-lang-02",
+      "topic": "C: language characteristics",
+      "language": "C",
+      "type": "multi",
+      "prompt": "Select the real C compilers.",
+      "code": null,
+      "options": [
+        "GCC",
+        "GHC",
+        "NASM",
+        "Clang / LLVM",
+        "MSVC",
+        "Cargo"
+      ],
+      "correct": [
+        0,
+        3,
+        4
+      ],
+      "explanations": [
+        "Correct: GCC builds Linux and most free software.",
+        "Wrong: GHC is the Glasgow Haskell Compiler, not a C compiler.",
+        "Wrong: NASM is an x86 assembler, not a C compiler.",
+        "Correct: Clang is the C/C++ frontend on top of the LLVM library.",
+        "Correct: MSVC is Microsoft's compiler, mainly for Windows.",
+        "Wrong: Cargo is Rust's package manager and build tool."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-lang-03",
+      "topic": "C: operators",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "The operator <<= does this:",
+      "code": null,
+      "options": [
+        "Left shifts variable in place by a number of bits",
+        "Compares values and assigns the 'less than or equal' truth value",
+        "Right shifts variable in place by a number of bits"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: <<= is the compound assignment for a left shift: x <<= n is x = x << n.",
+        "Wrong: that describes <=, the relational operator, not <<=.",
+        "Wrong: right shift assignment is >>=."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-lang-04",
+      "topic": "C: operators",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "What is sizeof used for?",
+      "code": null,
+      "options": [
+        "It is a macro that calculates the length of arrays",
+        "It is a function that returns the count of allocated memory",
+        "It is an operator that gives the size of a variable or type in bytes"
+      ],
+      "correct": [
+        2
+      ],
+      "explanations": [
+        "Wrong: sizeof does not measure array length; length is sizeof(arr)/sizeof(arr[0]).",
+        "Wrong: sizeof is an operator, not a function, and it does not know about malloc'd memory.",
+        "Correct: sizeof is a compile-time operator returning the size in bytes of a variable or type."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-lang-05",
+      "topic": "C: headers",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "What part of the program is placed into header files (.h)?",
+      "code": null,
+      "options": [
+        "All function definitions, all constants and all structures that the program contains",
+        "Structures, because they can only be in header files",
+        "Header files are only used when you need to use a library",
+        "Declarations of functions, macro definitions and structure definitions that are shared between .c files"
+      ],
+      "correct": [
+        3
+      ],
+      "explanations": [
+        "Wrong: definitions belong in .c files; duplicating them in headers causes multiple-definition link errors.",
+        "Wrong: structs can be defined anywhere; headers are just the sharing mechanism.",
+        "Wrong: headers are also used for your own modules, not only libraries.",
+        "Correct: headers contain declarations only (prototypes, macros, struct definitions) shared across translation units."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-lang-06",
+      "topic": "C: data models",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "Which data model does Windows use on 64-bit, and what is sizeof(long) there?",
+      "code": null,
+      "options": [
+        "LLP64, long = 64 bits",
+        "LP64, long = 32 bits",
+        "LLP64, long = 32 bits",
+        "LP64, long = 64 bits"
+      ],
+      "correct": [
+        2
+      ],
+      "explanations": [
+        "Wrong: LLP64 has long = 32 bits; 64 bits is long long.",
+        "Wrong: LP64 is the Linux/macOS/BSD model where long = 64 bits.",
+        "Correct: Windows is LLP64: long stays 32 bits, long long is 64 bits.",
+        "Wrong: that describes LP64 (Linux/macOS/BSD), not Windows."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-types-01",
+      "topic": "C: types and literals",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "What does sizeof return for char text[] = \"Hello\"; ?",
+      "code": "char text[] = \"Hello\";\nprintf(\"%zu\", sizeof(text));",
+      "options": [
+        "5",
+        "6",
+        "8",
+        "4"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: 5 is strlen(text), which excludes the terminator.",
+        "Correct: the array includes the implicit NUL terminator, so sizeof is 6.",
+        "Wrong: 8 would be the size of a pointer (char *), not the array.",
+        "Wrong: 4 is not related to this string."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-types-02",
+      "topic": "C: types and literals",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "What does printf(\"%u\", -42u) print?",
+      "code": "printf(\"%u\", -42u);",
+      "options": [
+        "-42",
+        "4294967254",
+        "0",
+        "compiler error"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: there are no negative literals in C; -42u is parsed as -(42u), and the bits reinterpreted as unsigned give 4294967254.",
+        "Correct: -42u has the same bit pattern as 2^32 - 42 = 4294967254 when printed with %u.",
+        "Wrong: 0 would require the value to actually be zero.",
+        "Wrong: it compiles fine; the value is just reinterpreted."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-ops-01",
+      "topic": "C: operators and precedence",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "In C, if (x = 0) { ... } :",
+      "code": "if (x = 0) { /* ... */ }",
+      "options": [
+        "Compares x with 0 and does not enter the block",
+        "Assigns 0 to x; the assignment value is 0 so the block never runs, but it is almost certainly a bug",
+        "Assigns 0 to x; the block always runs",
+        "Compile error"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: = is assignment, not comparison; use == to compare.",
+        "Correct: assignment expressions return the assigned value, so the condition is 0 (false) and the block never runs. Classic = vs == bug.",
+        "Wrong: the block runs only if the condition is non-zero; here it is always 0.",
+        "Wrong: it compiles (with a warning under -Wall), it is just a bug."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-ops-02",
+      "topic": "C: operators and precedence",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "int a[4] = {1,2,3,4}; int *p = a; printf(\"%d\", *(p + 2)); prints:",
+      "code": "int a[4] = {1,2,3,4};\nint *p = a;\nprintf(\"%d\", *(p + 2));",
+      "options": [
+        "2",
+        "3",
+        "the address of a[2]",
+        "undefined behavior"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: *(p+0) is 1, *(p+1) is 2.",
+        "Correct: p + 2 advances by 2 * sizeof(int) bytes, so *(p+2) is a[2] = 3.",
+        "Wrong: printing %d of the dereferenced pointer prints the value, not the address.",
+        "Wrong: p+2 is within the array bounds, so this is well-defined."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-ops-03",
+      "topic": "C: operators and precedence",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "char s[] = \"hello\"; char *p = s; on LP64, what do sizeof(s), sizeof(p), strlen(s) return?",
+      "code": "char s[] = \"hello\";\nchar *p = s;",
+      "options": [
+        "5, 8, 5",
+        "6, 8, 5",
+        "6, 6, 5",
+        "8, 8, 5"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: sizeof(s) is 6 because the array includes the NUL terminator.",
+        "Correct: array = 6 bytes (with \\0), pointer = 8 bytes on 64-bit, strlen = 5.",
+        "Wrong: sizeof(p) is 8 on LP64, not 6.",
+        "Wrong: sizeof(s) is 6, not 8; 8 is the pointer size."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-ops-04",
+      "topic": "C: operators",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "What is the difference between 7 && 14 == 1 and 7 & 14 == 6 in C?",
+      "code": "7 && 14 == 1   vs   7 & 14 == 6",
+      "options": [
+        "&& is short-circuit logical AND returning 0/1; & is bitwise AND, and precedence differs (== binds tighter than & but looser than &&), so the two expressions evaluate differently",
+        "They are identical",
+        "&& is bitwise and & is logical",
+        "Both are compile errors"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: && and || are short-circuit boolean operators; & is bitwise. Precedence differs, so the two expressions evaluate differently.",
+        "Wrong: logical and bitwise operators are different operators with different precedence.",
+        "Wrong: it is the other way around: && logical, & bitwise.",
+        "Wrong: both expressions are valid C."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-mem-01",
+      "topic": "C: memory and pointers",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "What happens when an array is passed to a function in C?",
+      "code": "int sum(size_t count, int array[]);",
+      "options": [
+        "The whole array is copied onto the stack",
+        "The array decays to a pointer to its first element, so the function receives a pointer and must be given the size separately",
+        "Nothing is passed; arrays cannot be function arguments",
+        "The array is passed by reference automatically with its size"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: no copy is made; that would be expensive and is not how C works.",
+        "Correct: arrays decay to pointers when passed, so int array[] is really int *; pass the count too.",
+        "Wrong: arrays are valid arguments, they just decay.",
+        "Wrong: C has no pass-by-reference; the size is lost unless passed explicitly."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-mem-02",
+      "topic": "C: memory and pointers",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "char dst[4]; strncpy(dst, \"hello\", 4); printf(\"%s\", dst); most likely:",
+      "code": "char dst[4];\nstrncpy(dst, \"hello\", 4);\nprintf(\"%s\", dst);",
+      "options": [
+        "prints \"hell\"",
+        "prints \"hello\"",
+        "prints \"hell\" plus garbage / reads out of bounds, because no NUL was written",
+        "compiler error"
+      ],
+      "correct": [
+        2
+      ],
+      "explanations": [
+        "Wrong: strncpy copies at most 4 bytes and stops; it does not append a NUL when the source is longer than n.",
+        "Wrong: the buffer holds 'h','e','l','l' with no terminator, so %s cannot print \"hello\".",
+        "Correct: strncpy is not guaranteed to NUL-terminate; printf reads past the 4-byte buffer = out-of-bounds read.",
+        "Wrong: it compiles; the bug is runtime, not compile-time."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-mem-03",
+      "topic": "C: structs and alignment",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "struct S { char a; int b; char c; }; on a typical 64-bit ABI, sizeof(struct S) is:",
+      "code": "struct S { char a; int b; char c; };",
+      "options": [
+        "6",
+        "8",
+        "12",
+        "16"
+      ],
+      "correct": [
+        2
+      ],
+      "explanations": [
+        "Wrong: 6 would be the packed size with no padding.",
+        "Wrong: 8 is what you get if you reorder to { int b; char a; char c; }.",
+        "Correct: the int needs 4-byte alignment, so 2 padding bytes follow the first char: char, pad, pad, int, char = 12.",
+        "Wrong: 16 would require 8-byte alignment of the struct (e.g. with a uint64_t member)."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-mem-04",
+      "topic": "C: dynamic memory",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "What does malloc return when allocation fails, and what must you do about it?",
+      "code": "int *p = malloc(10 * sizeof(int));",
+      "options": [
+        "It aborts the program automatically",
+        "It returns NULL; you must check for NULL before dereferencing",
+        "It returns a valid pointer to zeroed memory",
+        "It throws an exception in C"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: malloc does not abort on failure in C (unlike Rust's default allocator behavior).",
+        "Correct: malloc returns NULL on OOM; always check before using the pointer.",
+        "Wrong: zeroed memory is what calloc gives you, not malloc.",
+        "Wrong: C has no exceptions."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-mem-05",
+      "topic": "C: memory and pointers",
+      "language": "C",
+      "type": "multi",
+      "prompt": "Which statements about pointer arithmetic in C are true? (select all)",
+      "code": "int *p; p + 1; ptr[1]; 1[ptr];",
+      "options": [
+        "p + 1 advances by sizeof(int) bytes, not by 1 byte",
+        "ptr[1] is equivalent to *(ptr + 1)",
+        "1[ptr] is equivalent to ptr[1]",
+        "p + 1 advances by exactly 1 byte"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanations": [
+        "Correct: pointer arithmetic scales by the pointee size; use a cast to char* for byte steps.",
+        "Correct: indexing is sugar for pointer arithmetic: ptr[1] == *(ptr+1).",
+        "Correct: a[b] is defined as *(a+b), and addition commutes, so 1[ptr] == ptr[1].",
+        "Wrong: that is only true for char* (1-byte elements)."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-mem-06",
+      "topic": "C: const correctness",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "In int * const p, the const applies to:",
+      "code": "int * const p = &x;",
+      "options": [
+        "the pointed-to int (read-only data)",
+        "the pointer itself (p cannot be reassigned)",
+        "both",
+        "neither"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: const int *p makes the data read-only; here const comes after the *.",
+        "Correct: int * const p means the pointer is constant, the data is still writable.",
+        "Wrong: only the pointer is const; use const int * const p for both.",
+        "Wrong: const always applies to what precedes it ('east const')."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-str-01",
+      "topic": "C: strings",
+      "language": "C",
+      "type": "multi",
+      "prompt": "Which C string functions are considered unsafe (no destination size checks)?",
+      "code": null,
+      "options": [
+        "strcpy",
+        "strcat",
+        "gets",
+        "strncpy",
+        "snprintf"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanations": [
+        "Correct: strcpy has no bounds check and overflows the destination.",
+        "Correct: strcat likewise appends without checking destination space.",
+        "Correct: gets is banned entirely: it never checks the buffer size.",
+        "Wrong: strncpy takes a size limit (but may not NUL-terminate).",
+        "Wrong: snprintf is bounded and is the safe choice."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-str-02",
+      "topic": "C: strings and reentrancy",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "Why is strtok neither thread-safe nor reentrant, and what are its replacements?",
+      "code": "char *strtok(char *str, const char *delim);",
+      "options": [
+        "It returns a static buffer, so calls overwrite each other; use strdup + manual parsing instead",
+        "It stores the resume position in a global static variable (and modifies the input by writing NUL over delimiters); use strtok_r(str, delim, &save) or strsep",
+        "It locks a mutex internally, causing deadlocks; use strtok_r",
+        "It is fine in threads; only signal handlers break it; no replacement needed"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: strtok does not return a static buffer; the problem is the hidden static state.",
+        "Correct: strtok keeps its position in a global, so concurrent or nested parses corrupt each other, and it writes \\0 into the input. strtok_r/strsep take explicit state.",
+        "Wrong: strtok does not lock anything; that is exactly why it is unsafe.",
+        "Wrong: strtok is unsafe in threads precisely because of the shared global."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-build-01",
+      "topic": "C: build systems",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "The C compilation pipeline driven by cc is:",
+      "code": "cc hello.c -o hello",
+      "options": [
+        "compiler -> assembler -> preprocessor -> linker",
+        "preprocessor (cpp) -> compiler (to asm) -> assembler (to .o) -> linker (to executable)",
+        "linker -> compiler -> preprocessor -> assembler",
+        "compiler -> linker -> assembler"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: preprocessing must run first; it handles #include and #define.",
+        "Correct: cpp -> cc proper -> as -> ld, all driven by the cc driver.",
+        "Wrong: the linker runs last, not first.",
+        "Wrong: the assembler runs before the linker."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-build-02",
+      "topic": "C: build systems",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "In a Makefile, what is true about rules?",
+      "code": "target: deps\n\tcommand",
+      "options": [
+        "Commands are indented with spaces",
+        "Commands must be indented with a TAB; target: deps syntax with $@, $<, $^ automatic variables",
+        "Rules are written deps: target",
+        "Makefiles use Python-style indentation"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: spaces cause 'missing separator' errors; a TAB is required.",
+        "Correct: recipe lines start with a TAB; $@ = target, $< = first dep, $^ = all deps.",
+        "Wrong: the syntax is target: deps, not the reverse.",
+        "Wrong: Make is not Python; TAB indentation is mandatory."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-build-03",
+      "topic": "C: build systems",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "Static vs dynamic libraries: which statement is correct?",
+      "code": "gcc -o libstuff.so -shared -fPIC stuff.c",
+      "options": [
+        "Static libs are copied into the binary (bigger, cannot be updated in place); dynamic libs (.so) are loaded at runtime and shared between processes",
+        "Static libs are loaded at runtime; dynamic libs are copied into the binary",
+        "There is no difference except the file extension",
+        "Dynamic libraries cannot be loaded by name at runtime"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: .a archives are linked in at build time; .so shared objects are mapped at load time, shared and updatable.",
+        "Wrong: it is the opposite: static = copied in, dynamic = runtime.",
+        "Wrong: the linking model is fundamentally different.",
+        "Wrong: dlopen exists precisely to load shared libraries by name at runtime."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-build-04",
+      "topic": "C: compiler flags",
+      "language": "C",
+      "type": "multi",
+      "prompt": "Which GCC flags are recommended for warnings and optimization in this course?",
+      "code": "gcc -Wall -Wextra -Wpedantic -O2 ...",
+      "options": [
+        "-Wall -Wextra -Wpedantic",
+        "-O2",
+        "-O0",
+        "-Werror (always, in every build)",
+        "-Ofast with -ffast-math for speed"
+      ],
+      "correct": [
+        0,
+        1
+      ],
+      "explanations": [
+        "Correct: -Wall -Wextra -Wpedantic enable the standard warning set.",
+        "Correct: -O2 is the go-to optimization level; -O0 is the default (no optimization).",
+        "Wrong: -O0 means no optimization, useful only for debugging.",
+        "Wrong: -Werror turns warnings into errors; handy in CI, not always in every build.",
+        "Wrong: -ffast-math changes floating-point semantics and is not recommended by default."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-macro-01",
+      "topic": "C: preprocessor macros",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "#define SQUARE(x) x * x — what does SQUARE(1 + 2) print, and how do you fix it?",
+      "code": "#define SQUARE(x) x * x\nprintf(\"%d\\n\", SQUARE(1 + 2));",
+      "options": [
+        "9, no fix needed",
+        "5, because it expands to 1 + 2 * 1 + 2; fix: #define SQUARE(x) ((x) * (x))",
+        "5, and the fix is to remove the macro",
+        "Compile error"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: without parentheses the macro expands to 1 + 2 * 1 + 2 = 5, not 9.",
+        "Correct: macro parameters are pasted as raw text; parenthesize every parameter and the whole body.",
+        "Wrong: removing the macro is not the fix; parenthesizing is.",
+        "Wrong: it compiles fine; the bug is in the expansion."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-macro-02",
+      "topic": "C: preprocessor macros",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "How should a multi-statement macro be written safely?",
+      "code": "#define SWAP(a, b) ...",
+      "options": [
+        "Just write the statements separated by semicolons",
+        "Wrap in do { ... } while (0) so it behaves like a single statement",
+        "Use a real function instead, always",
+        "End with a backslash on every line including the last"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: bare statements break if/else usage (dangling else).",
+        "Correct: do { ... } while (0) makes the macro a single statement that still allows a trailing semicolon.",
+        "Wrong: functions are safer when side effects allow, but do-while(0) is the standard macro idiom.",
+        "Wrong: a backslash on the last line is an error, and line continuation alone does not solve the statement problem."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-unix-01",
+      "topic": "Unix: filesystem hierarchy",
+      "language": "both",
+      "type": "fill_blanks",
+      "prompt": "Match the standard Unix filesystem paths to their meaning.",
+      "code": null,
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": [
+        {
+          "label": "/dev",
+          "options": [
+            "device files",
+            "executable commands and programs",
+            "system configuration",
+            "libraries",
+            "user directories"
+          ],
+          "correct": 0,
+          "explanation": "/dev holds device files (everything is a file in Unix)."
+        },
+        {
+          "label": "/bin",
+          "options": [
+            "device files",
+            "executable commands and programs",
+            "system configuration",
+            "libraries",
+            "user directories"
+          ],
+          "correct": 1,
+          "explanation": "/bin contains essential user binaries (with usr-merge, /bin is a symlink to /usr/bin)."
+        },
+        {
+          "label": "/etc",
+          "options": [
+            "device files",
+            "executable commands and programs",
+            "system configuration",
+            "libraries",
+            "user directories"
+          ],
+          "correct": 2,
+          "explanation": "/etc holds system-wide configuration files (e.g. /etc/passwd)."
+        },
+        {
+          "label": "/lib",
+          "options": [
+            "device files",
+            "executable commands and programs",
+            "system configuration",
+            "libraries",
+            "user directories"
+          ],
+          "correct": 3,
+          "explanation": "/lib holds shared libraries needed by binaries in /bin and /sbin."
+        },
+        {
+          "label": "/home",
+          "options": [
+            "device files",
+            "executable commands and programs",
+            "system configuration",
+            "libraries",
+            "user directories"
+          ],
+          "correct": 4,
+          "explanation": "/home contains user home directories."
+        }
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-unix-02",
+      "topic": "Unix: permissions",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "What does the octal permission 755 mean?",
+      "code": "chmod 755 script.sh",
+      "options": [
+        "rwxr-xr-x: owner full, group and others read+execute",
+        "rw-r--r--",
+        "rwxrwxrwx",
+        "r-xr-xr-x"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: 7=rwx (owner), 5=r-x (group), 5=r-x (others).",
+        "Wrong: that is 644 (rw-r--r--).",
+        "Wrong: that is 777, which is dangerous.",
+        "Wrong: that is 555, where owner-write is also removed."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-unix-03",
+      "topic": "Unix: permissions and special bits",
+      "language": "both",
+      "type": "multi",
+      "prompt": "Which statements about special permission bits are true?",
+      "code": "setuid (4), setgid (2), sticky (1)",
+      "options": [
+        "setuid (4) makes an executable run with the file owner's privileges (e.g. /bin/su, passwd)",
+        "sticky bit (1) on a directory like /tmp prevents users from deleting each other's files",
+        "setgid (2) makes new files in a directory inherit the directory's group",
+        "setuid lets any user become root on any file"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanations": [
+        "Correct: setuid binaries run as the owner (often root); needed for controlled privilege elevation like su/passwd.",
+        "Correct: the sticky bit on /tmp shows as 't' and protects users' files from each other.",
+        "Correct: setgid on a directory makes new files inherit its group ownership.",
+        "Wrong: setuid only elevates to the file's owner, and only for executables that opt in."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-unix-04",
+      "topic": "Unix: file descriptors",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "Which file descriptors are the standard streams, and where do new fds start?",
+      "code": "open(path, O_RDONLY) ...",
+      "options": [
+        "0=stdin, 1=stdout, 2=stderr; new fds start from 3",
+        "1=stdin, 2=stdout, 3=stderr; new fds start from 4",
+        "stdin/stdout/stderr are FILE* only, no fd numbers",
+        "0=stdout, 1=stdin, 2=stderr; new fds start from 0"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: fd 0/1/2 are stdin/stdout/stderr; open() returns the lowest free fd, normally 3.",
+        "Wrong: stdin is 0, stdout 1, stderr 2.",
+        "Wrong: the std streams are FILE* wrappers over fds 0,1,2 (fdopen/fileno convert).",
+        "Wrong: stdout is fd 1, not 0."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-proc-01",
+      "topic": "Unix: processes",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "int main() { fork(); fork(); fork(); printf(\"x\\n\"); } — how many \"x\" lines are printed?",
+      "code": "int main() {\n    fork(); fork(); fork();\n    printf(\"x\\n\");\n}",
+      "options": [
+        "3",
+        "4",
+        "8",
+        "depends on the OS"
+      ],
+      "correct": [
+        2
+      ],
+      "explanations": [
+        "Wrong: each fork doubles the process count.",
+        "Wrong: 4 would be two forks, not three.",
+        "Correct: 2^3 = 8 processes each print once.",
+        "Wrong: the count is deterministic: 8."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-proc-02",
+      "topic": "Unix: processes",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "What does fork() return, and what happens if children are never waited on?",
+      "code": "pid_t pid = fork();",
+      "options": [
+        "0 in the child, the child's pid in the parent; unreaped children become zombies",
+        "The child's pid in both processes",
+        "0 in the parent, pid in the child; nothing bad happens without wait",
+        "-1 always; use vfork instead"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: fork returns 0 in the child and the child pid in the parent; use wait/waitpid to reap, else zombies.",
+        "Wrong: the parent gets the child's pid, the child gets 0.",
+        "Wrong: children that exit without being waited on become zombies holding a pid slot.",
+        "Wrong: fork returns -1 only on error."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-proc-03",
+      "topic": "Unix: exec and fds",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "Which statement about exec and file descriptors is correct?",
+      "code": "execlp(\"ls\", \"ls\", \"-l\", (char *)NULL);",
+      "options": [
+        "exec closes all open file descriptors",
+        "exec replaces the program image entirely, but open fds survive unless opened with O_CLOEXEC",
+        "exec only replaces the code segment, keeping all state",
+        "execlp does not search PATH; only execve does"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: fds survive exec by default; that is why O_CLOEXEC exists.",
+        "Correct: exec swaps the whole image; fds stay open unless O_CLOEXEC was set, which is a classic source of leaked descriptors into children.",
+        "Wrong: exec replaces everything: code, data, stack, heap.",
+        "Wrong: the p in execlp/execvp means PATH search; execve is the raw syscall."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-sig-01",
+      "topic": "Unix: signals",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "Why can't you catch SIGKILL (or SIGSTOP), and what is one practical use of setuid files?",
+      "code": "signal(SIGKILL, handler); // ?",
+      "options": [
+        "SIGKILL is handled entirely by the kernel before reaching userspace, so no handler hook exists; setuid executables like /bin/su or passwd run with the owner's (root's) privileges for controlled elevation",
+        "SIGKILL can be caught with sigaction if you pass SA_NODEFER",
+        "SIGKILL is a compile-time constant, not a signal",
+        "You can catch SIGKILL but not SIGSTOP; setuid is only for games"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: the kernel handles SIGKILL/SIGSTOP itself so a program can never refuse to die; setuid binaries elevate to the file owner, e.g. su/passwd.",
+        "Wrong: no sigaction flag can catch SIGKILL/SIGSTOP.",
+        "Wrong: SIGKILL is a real signal (9), just uncatchable and unblockable.",
+        "Wrong: neither SIGKILL nor SIGSTOP can be caught."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-sig-02",
+      "topic": "Unix: signals",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "Signal handlers should be short and async-signal-safe, typically setting a flag of which type? And which registration call is preferred over signal()?",
+      "code": "volatile sig_atomic_t flag = 0;",
+      "options": [
+        "volatile sig_atomic_t flag; sigaction",
+        "int flag; signal",
+        "pthread_mutex_t; sigaction",
+        "volatile int flag; raise"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: handlers set a volatile sig_atomic_t flag (the only type guaranteed safe to write in a handler) and sigaction is the preferred, more controllable API.",
+        "Wrong: plain int is not guaranteed atomic in a handler, and signal() has unreliable semantics.",
+        "Wrong: you cannot lock a mutex safely inside a signal handler.",
+        "Wrong: volatile int is not guaranteed; sig_atomic_t is the portable choice, and raise() sends a signal rather than registering a handler."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-io-01",
+      "topic": "Unix: I/O multiplexing",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "How does poll improve on select?",
+      "code": "poll(struct pollfd fds[], nfds_t nfds, int timeout);",
+      "options": [
+        "poll uses a caller-sized array of struct pollfd (no FD_SETSIZE limit), separates events from revents, and the set survives across calls",
+        "poll is faster because it uses kernel threads",
+        "poll and select are identical; poll is just a rename",
+        "select is better; poll is deprecated"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: poll has no fixed fd_set size, keeps input events intact (only revents is written), and needs no highest-fd+1 argument.",
+        "Wrong: poll is not about threads; it is about the data structure.",
+        "Wrong: they differ exactly in the points above.",
+        "Wrong: select is the older, more limited API."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-net-01",
+      "topic": "Networking: sockets",
+      "language": "both",
+      "type": "fill_blanks",
+      "prompt": "The server socket workflow: fill in the blanks in the correct order.",
+      "code": "1. ___\n2. ___\n3. ___\n4. while running:\n   1. ___\n   2. ___ (read)\n   3. ___ (write)\n5. ___",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": [
+        {
+          "label": "step 1",
+          "options": [
+            "socket()",
+            "bind()",
+            "listen()",
+            "close()"
+          ],
+          "correct": 0,
+          "explanation": "First create the socket: socket(family, type, protocol)."
+        },
+        {
+          "label": "step 2",
+          "options": [
+            "socket()",
+            "bind()",
+            "listen()",
+            "close()"
+          ],
+          "correct": 1,
+          "explanation": "Then bind it to an address/port: bind(fd, addr, len)."
+        },
+        {
+          "label": "step 3",
+          "options": [
+            "socket()",
+            "bind()",
+            "listen()",
+            "close()"
+          ],
+          "correct": 2,
+          "explanation": "Then listen(fd, backlog) to mark it passive."
+        },
+        {
+          "label": "loop step 1",
+          "options": [
+            "accept()",
+            "recv()",
+            "send()",
+            "close()"
+          ],
+          "correct": 0,
+          "explanation": "accept() returns a new fd for each client."
+        },
+        {
+          "label": "loop step 2 (read)",
+          "options": [
+            "accept()",
+            "recv() / read()",
+            "send()",
+            "close()"
+          ],
+          "correct": 1,
+          "explanation": "Read from the client fd with recv/read."
+        },
+        {
+          "label": "loop step 3 (write)",
+          "options": [
+            "accept()",
+            "recv()",
+            "send() / write()",
+            "close()"
+          ],
+          "correct": 2,
+          "explanation": "Write back with send/write."
+        },
+        {
+          "label": "step 5",
+          "options": [
+            "socket()",
+            "bind()",
+            "listen()",
+            "close()"
+          ],
+          "correct": 3,
+          "explanation": "Finally close() the listening socket."
+        }
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-net-02",
+      "topic": "Networking: sockets and byte order",
+      "language": "both",
+      "type": "multi",
+      "prompt": "Which statements about sockets are true? (select all that apply)",
+      "code": "SOCK_STREAM vs SOCK_DGRAM; htons/ntohs",
+      "options": [
+        "SOCK_STREAM is TCP (reliable byte stream); SOCK_DGRAM is UDP (datagrams)",
+        "Network byte order is big-endian; use htons/htonl and ntohs/ntohl",
+        "Ports below 1024 are privileged; well-known: SSH 22, DNS 53, HTTP 80, HTTPS 443",
+        "SOCK_DGRAM guarantees delivery like TCP"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanations": [
+        "Correct: SOCK_STREAM = TCP, SOCK_DGRAM = UDP.",
+        "Correct: the network is big-endian; h = host, n = network, s = 16-bit, l = 32-bit.",
+        "Correct: binding ports < 1024 requires root; those are the classic well-known ports.",
+        "Wrong: UDP (SOCK_DGRAM) has no delivery guarantee."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-abi-01",
+      "topic": "C: ABI, linking, loader",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "What is the GOT, and why can dynamically linked code be loaded at any address (PIC/ASLR)?",
+      "code": "readelf -d program  # NEEDED entries",
+      "options": [
+        "The GOT (Global Offset Table) is filled by the dynamic loader at load time; PIC code addresses everything relative to the instruction pointer, so the loader can map libraries anywhere, enabling ASLR and page sharing",
+        "The GOT is a compile-time constant table in .rodata",
+        "Shared libraries must always load at 0x400000; ASLR only affects the stack",
+        "PIC means 'position independent compiler'; it disables the GOT"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: shared libs are position-independent; all symbol access goes through the GOT filled at load time, so any load address works (ASLR) and pages are shared.",
+        "Wrong: the GOT lives in writable data and is patched by the loader at runtime.",
+        "Wrong: that is the old non-PIC model; modern shared objects are PIC.",
+        "Wrong: PIC is exactly what makes the GOT-based addressing work."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-abi-02",
+      "topic": "C: ABI and calling conventions",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "What is a calling convention, and name two things that can differ between ABIs.",
+      "code": null,
+      "options": [
+        "How arguments are passed and who cleans up: e.g. registers vs stack for args, caller vs callee cleanup, return value location",
+        "The license of the compiler",
+        "Only the endianness; nothing else differs",
+        "The file extension of object files"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: the calling convention is part of the ABI: arg passing (registers vs RTL stack push), stack cleanup responsibility, return address/value placement.",
+        "Wrong: calling conventions are technical, not legal.",
+        "Wrong: many things differ, not just endianness.",
+        "Wrong: object file formats are a separate (also ABI-related) concern."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-abi-03",
+      "topic": "C: why no overloading",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "Why does C have no function overloading? What does this have to do with the ABI?",
+      "code": null,
+      "options": [
+        "Because the C ABI has no name-mangling scheme: the symbol table has one name per function, and the C ABI is the lowest common denominator every other language calls into",
+        "Because Dennis Ritchie forgot to add it",
+        "Because overloading is only possible in C++",
+        "Because the preprocessor removes all duplicate names"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: overloading needs mangled symbol names per signature; C exports plain names, keeping the ABI simple and universal (C++ mangles, e.g. _Z8List_newi).",
+        "Wrong: it is a deliberate ABI design decision, not an omission.",
+        "Wrong: C++ achieves overloading via mangling, which is exactly what the C ABI lacks.",
+        "Wrong: the preprocessor does not deduplicate function names across translation units."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-misc-01",
+      "topic": "C: volatile and atomics",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "What is volatile for, and why is it NOT a thread-synchronization tool?",
+      "code": "volatile sig_atomic_t flag;",
+      "options": [
+        "volatile stops the compiler from caching/optimizing away accesses (MMIO registers, signal flags); it provides no atomicity or memory barriers, so use C11 _Atomic or a mutex for threads",
+        "volatile makes variables thread-safe automatically",
+        "volatile is only for const variables",
+        "volatile forces a cache flush on every write"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: volatile is about the compiler, not other threads: no indivisible read-modify-write, no barriers. For threads use _Atomic/atomics or mutexes.",
+        "Wrong: volatile says nothing about other threads; a data race on a volatile is still UB.",
+        "Wrong: volatile and const are unrelated.",
+        "Wrong: volatile does not flush caches; that is what memory barriers (atomics) do."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-basics-01",
+      "topic": "Rust: variables and types",
+      "language": "Rust",
+      "type": "fill_blanks",
+      "prompt": "Fill in the blanks in valid Rust code.",
+      "code": "let x = 0.14;   // inferred as ___\n\nfn greet(___) {\n    println!(\"{}\", name);\n}",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": [
+        {
+          "label": "type of x in `let x = 0.14;`",
+          "options": [
+            "i32",
+            "f32",
+            "f64",
+            "usize"
+          ],
+          "correct": 2,
+          "explanation": "Float literals default to f64 in Rust."
+        },
+        {
+          "label": "parameter of greet to make the println valid",
+          "options": [
+            "name: &str",
+            "name: String",
+            "mut name",
+            "name: &mut str"
+          ],
+          "correct": 0,
+          "explanation": "println!(\"{}\", name) works with name: &str; the common valid signature is fn greet(name: &str)."
+        }
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-basics-02",
+      "topic": "Rust: variables",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "What is the difference between let x = 1; and let mut x = 1; in Rust?",
+      "code": "let x = 1;\nlet mut y = 1;",
+      "options": [
+        "let bindings are immutable by default; mut makes the binding mutable so it can be reassigned",
+        "There is no difference",
+        "mut changes the type of the variable",
+        "let is for integers only, mut for strings"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: Rust variables are immutable unless declared mut.",
+        "Wrong: mutability is exactly the difference.",
+        "Wrong: mut does not change the type.",
+        "Wrong: both work with any type."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-basics-03",
+      "topic": "Rust: shadowing",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "What does shadowing do in Rust?",
+      "code": "let c = \"some str\";\nlet c = c.len();",
+      "options": [
+        "Creates a new variable with the same name; the old one is hidden (and can even change type)",
+        "Is a compile error",
+        "Mutates the existing variable in place",
+        "Only works with mut"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: let c = ... again shadows the old binding; the type may change (here &str -> usize).",
+        "Wrong: shadowing is legal and common in Rust.",
+        "Wrong: it is a new binding, not a mutation; mut is not involved.",
+        "Wrong: shadowing works without mut."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-basics-04",
+      "topic": "Rust: slices and arrays",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "What is a slice in Rust? (&[T] / &str)",
+      "code": "let s: &[i32] = &v[1..3];",
+      "options": [
+        "A dynamically sized view into a contiguous collection (a fat pointer: data ptr + length)",
+        "A random element picker of a given collection",
+        "A single element of a given collection",
+        "A copy of the data of a given collection"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: &[T] is a fat pointer (ptr + len) viewing part of a Vec/array without owning it.",
+        "Wrong: slices are contiguous ranges, not random picks.",
+        "Wrong: a single element would be &T.",
+        "Wrong: a slice borrows; it does not copy."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-basics-05",
+      "topic": "Rust: arrays vs C",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "What happens on out-of-bounds array indexing in safe Rust (vs C)?",
+      "code": "let a = [1, 2, 3];\nprintln!(\"{}\", a[5]);",
+      "options": [
+        "It panics at runtime (bounds check)",
+        "Undefined behavior like in C",
+        "It wraps around silently",
+        "Compile error"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: safe Rust bounds-checks indexing and panics instead of UB; use .get(i) for an Option.",
+        "Wrong: that is C; Rust guarantees memory safety in safe code.",
+        "Wrong: no wraparound; the index is checked.",
+        "Wrong: the index is a runtime value here, so it cannot be a compile error."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-opt-01",
+      "topic": "Rust: Option",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "What is the idea behind Rust's Option<T> type?",
+      "code": "enum Option<T> { Some(T), None }",
+      "options": [
+        "Define generic traits",
+        "Represent values that may be missing (a tagged union encoding None in the type system)",
+        "Handle I/O operations",
+        "Implement concurrency primitives"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: Option is not about traits.",
+        "Correct: Option<T> is an enum (tagged union) with Some(T)/None, so 'missing' is part of the type; in C the closest pattern is a tagged union, not the NULL convention.",
+        "Wrong: I/O lives in std::io, not Option.",
+        "Wrong: concurrency primitives are Mutex/Arc/channels."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-own-01",
+      "topic": "Rust: ownership",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "let s1 = String::from(\"hi\"); let s2 = s1; println!(\"{s1}\"); — what happens?",
+      "code": "let s1 = String::from(\"hi\");\nlet s2 = s1;\nprintln!(\"{s1}\");",
+      "options": [
+        "prints \"hi\"",
+        "compile error: value borrowed after move",
+        "runtime panic",
+        "prints garbage"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: String is not Copy, so s1 is moved by let s2 = s1.",
+        "Correct: using s1 after the move is a compile error; move semantics prevent double-free/use-after-free.",
+        "Wrong: the borrow checker rejects it at compile time, no runtime panic.",
+        "Wrong: safe Rust never prints garbage."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-own-02",
+      "topic": "Rust: ownership rules",
+      "language": "Rust",
+      "type": "multi",
+      "prompt": "What are Rust's three ownership rules, and which memory bugs does each prevent?",
+      "code": null,
+      "options": [
+        "Every value has one owner -> no ambiguity about who frees (prevents leaks/double-free)",
+        "Only one owner at a time; moving invalidates the old binding -> prevents use-after-free and double-free",
+        "When the owner goes out of scope the value is dropped -> deterministic cleanup (RAII), prevents leaks",
+        "A value can have many owners as long as none mutates"
+      ],
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "explanations": [
+        "Correct: single ownership means exactly one place responsible for freeing.",
+        "Correct: the move rule makes the old binding invalid at compile time.",
+        "Correct: drop at scope end gives deterministic RAII-style cleanup.",
+        "Wrong: that describes shared ownership (Rc/Arc), not the core ownership rules."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-borrow-01",
+      "topic": "Rust: borrowing",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "What is the difference between &T (shared) and &mut T (exclusive) references, and what does exclusivity prevent?",
+      "code": "let r = &v;\nlet m = &mut v; // ?",
+      "options": [
+        "&T: many shared read-only refs allowed at once; &mut T: exclusive, no other refs may coexist. Exclusivity prevents data races and iterator invalidation (read-while-mutate), which in C is silent corruption and in Rust a compile error",
+        "&T is on the stack, &mut T on the heap",
+        "There is no difference; both are mutable",
+        "&mut T can be shared across threads freely"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: many &T or one &mut T, never both; this is what makes data races unrepresentable in safe Rust.",
+        "Wrong: both references are just pointers; location is unrelated.",
+        "Wrong: &T is read-only, &mut T is the only mutable one.",
+        "Wrong: sharing &mut T across threads requires unsafe; &T needs T: Sync."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-borrow-02",
+      "topic": "Rust: borrow checker",
+      "language": "Rust",
+      "type": "spot_bug",
+      "prompt": "Does this compile? Why or why not (think about the borrow checker, not runtime)?",
+      "code": "fn main() {\n    let v = vec![1, 2, 3];\n    let r = &v[0];\n    let mut v = v;   // shadowed\n    v.push(4);\n    println!(\"{r}\");\n}",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "No, it does not compile. `let r = &v[0]` borrows v; the later `let mut v = v; v.push(4)` tries to move/mutate v while r is still used in the println. Under NLL the borrow lives until its last use, so the move is rejected. Fix: print r before mutating, or drop r first. This is the &mut-exclusivity rule enforced at compile time."
+    },
+    {
+      "id": "rust-borrow-03",
+      "topic": "Rust: lifetimes",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "fn f(x: &i32) -> &i32 { x } — the elided signature is:",
+      "code": "fn f(x: &i32) -> &i32 { x }",
+      "options": [
+        "fn f<'a>(x: &'a i32) -> &'a i32",
+        "fn f(x: &i32) -> &'static i32",
+        "fn f(x: &'static i32) -> &i32",
+        "it cannot compile"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: with one reference input, the output gets that same elided lifetime.",
+        "Wrong: 'static is not implied; the output cannot outlive the input here.",
+        "Wrong: the input is not required to be 'static.",
+        "Wrong: lifetime elision makes this compile."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-iter-01",
+      "topic": "Rust: iterators",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "let a = [1,2,3].map(|x| x).map(|x| x); let b = a.map(|x| x).map(|x| x); — how many map closures actually execute?",
+      "code": "let a = [1,2,3].map(|x| x).map(|x| x);\nlet b = a.map(|x| x).map(|x| x);",
+      "options": [
+        "6",
+        "3",
+        "0",
+        "2"
+      ],
+      "correct": [
+        2
+      ],
+      "explanations": [
+        "Wrong: adapters do not run eagerly.",
+        "Wrong: nothing runs without a consumer.",
+        "Correct: iterator adapters are lazy; nothing executes until a consumer like .count(), sum() or a for loop pulls items.",
+        "Wrong: not 2 either; zero."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-dispatch-01",
+      "topic": "Rust: traits and dispatch",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "let v: Vec<&dyn std::fmt::Debug> = vec![&1, &\"two\"]; — the size of each element on a 64-bit machine is:",
+      "code": "let v: Vec<&dyn std::fmt::Debug> = vec![&1, &\"two\"];",
+      "options": [
+        "8 bytes",
+        "16 bytes (fat pointer: data ptr + vtable ptr)",
+        "24 bytes",
+        "depends on the pointee"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: 8 bytes is a thin pointer (plain reference).",
+        "Correct: &dyn Trait is a fat pointer: 8-byte data pointer + 8-byte vtable pointer = 16 bytes.",
+        "Wrong: 24 would be three words (like a String).",
+        "Wrong: the size is fixed by the pointer kind, not the pointee."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-dispatch-02",
+      "topic": "Rust: static vs dynamic dispatch",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "Explain the difference between static and dynamic dispatch in Rust, with one tradeoff each.",
+      "code": "fn f<T: Area>(v: T)  vs  fn f(v: &dyn Area)",
+      "options": [
+        "Static (monomorphization): a specialized compiled copy per concrete type — fast, but bigger binaries and slower compiles. Dynamic (&dyn Trait): vtable indirection per call — smaller code, small runtime cost, prevents inlining",
+        "Static dispatch is slower than dynamic",
+        "Dynamic dispatch copies the object per call",
+        "There is no difference"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: monomorphization = zero-cost abstraction but code bloat; dyn Trait = vtable jump, compact but indirect.",
+        "Wrong: static dispatch is the fast one.",
+        "Wrong: dynamic dispatch borrows; it never copies.",
+        "Wrong: the tradeoff is exactly runtime speed vs code size/compile time."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-conc-01",
+      "topic": "Rust: concurrency",
+      "language": "Rust",
+      "type": "spot_bug",
+      "prompt": "What happens with this code and why? Which trait is missing conceptually, and what is the fix?",
+      "code": "use std::rc::Rc;\nuse std::thread;\n\nfn main() {\n    let data = Rc::new(vec![1, 2, 3]);\n    thread::spawn(move || {\n        println!(\"{:?}\", data);\n    });\n}",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "Compile error: Rc is not Send, and thread::spawn requires the closure's captures to be Send. Rc's refcount updates are not atomic, so sharing it across threads would be a data race. Fix: use Arc (atomic refcount), which is Send + Sync: Arc::new(...) instead of Rc::new(...)."
+    },
+    {
+      "id": "rust-conc-02",
+      "topic": "Rust: Send and Sync",
+      "language": "Rust",
+      "type": "mcq",
+      "prompt": "What do the Send and Sync traits mean?",
+      "code": "T: Send  /  T: Sync",
+      "options": [
+        "Send = safe to transfer ownership to another thread; Sync = &T is safe to share with another thread (T: Sync iff &T: Send)",
+        "Send = fast serialization; Sync = database synchronization",
+        "Send and Sync are always auto-implemented for all types",
+        "Send means the type can be sent over a socket"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: Send/Sync are the compile-time thread-safety markers; e.g. Rc is neither, Arc is both. In C the equivalent discipline is enforced only at runtime (ThreadSanitizer).",
+        "Wrong: nothing to do with serialization or databases.",
+        "Wrong: they are auto-implemented for safe types but not all (Rc is the classic counterexample).",
+        "Wrong: sockets are unrelated; it is about thread boundaries."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-str-01",
+      "topic": "Rust: strings and UTF-8",
+      "language": "Rust",
+      "type": "spot_bug",
+      "prompt": "Two problems in this code: one safety issue and one about what the code actually returns.",
+      "code": "fn nth_char(s: &str, n: usize) -> char {\n    let bytes = s.as_bytes();\n    bytes[n] as char\n}\nfn main() {\n    let s = String::from(\"héllo\");\n    println!(\"{}\", nth_char(&s, 1));\n}",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "(1) bytes[n] indexes raw bytes: out-of-range n panics at runtime (safe Rust catches it, unlike C's silent OOB read); better API: bytes.get(n) -> Option. (2) bytes[1] as char casts one BYTE to char; 'é' is 2 UTF-8 bytes, so you get a Latin-1 garbage char (0xC3 = 'Ã'), not 'é'. Correct: s.chars().nth(n) -> Option<char>. Lesson: &str is UTF-8; [u8] indexing gives bytes, not chars."
+    },
+    {
+      "id": "rust-ffi-01",
+      "topic": "Rust: FFI / C ABI",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "Rust has no stable ABI. How do you call Rust from C anyway?",
+      "code": "#[repr(C)]\n#[unsafe(no_mangle)]\nextern \"C\" fn foo(...)",
+      "options": [
+        "Opt into the C ABI: #[repr(C)] structs, extern \"C\" fn functions, #[unsafe(no_mangle)] to stop name mangling; declare them in an extern \"C\" block on the C side (or generate the header with cbindgen)",
+        "You cannot; rewrite the C code in Rust",
+        "Just call the mangled symbol _RNvCskw... directly from C",
+        "Use #[repr(Rust)] for extra safety"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: the C ABI is the lingua franca; repr(C) fixes layout, extern \"C\" the calling convention, no_mangle the symbol name; cbindgen can emit the header.",
+        "Wrong: FFI exists precisely to avoid rewriting.",
+        "Wrong: mangled names are unstable; no_mangle gives a stable symbol.",
+        "Wrong: repr(Rust) is the default, non-C layout; you want repr(C)."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "cmp-01",
+      "topic": "C vs Rust comparison",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "Option<T> in Rust is closest to which C pattern?",
+      "code": null,
+      "options": [
+        "NULL pointer convention",
+        "tagged union (discriminated union)",
+        "bool + separate variable",
+        "errno"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: NULL is a runtime convention with no type-level enforcement; Option encodes None in the type.",
+        "Correct: a Rust enum is a tagged union, so Option<T> is exactly a discriminated union with a None case.",
+        "Wrong: bool + separate variable is the error-prone C idiom Option replaces.",
+        "Wrong: errno is for error codes, not optional values."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "cmp-02",
+      "topic": "C vs Rust comparison",
+      "language": "both",
+      "type": "mcq",
+      "prompt": "Given the same logical bug (shared mutable value read while being modified), how do C and Rust differ in catching it?",
+      "code": null,
+      "options": [
+        "C lets it happen silently at runtime (data race, caught only by ThreadSanitizer -fsanitize=thread); Rust rejects it at compile time via &mut exclusivity and the Send/Sync traits",
+        "Both catch it at compile time",
+        "Rust catches it only at runtime with a panic",
+        "C catches it at compile time with -Wall"
+      ],
+      "correct": [
+        0
+      ],
+      "explanations": [
+        "Correct: C's thread safety is discipline + runtime tools (TSan, atomics, mutexes); Rust makes it a type-system guarantee.",
+        "Wrong: C has no compile-time data-race detection.",
+        "Wrong: Rust's guarantee is at compile time, not a runtime panic.",
+        "Wrong: -Wall does not detect data races."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "cmp-03",
+      "topic": "C vs Rust comparison",
+      "language": "both",
+      "type": "multi",
+      "prompt": "Which rows of the C <-> Rust comparison table are correct?",
+      "code": null,
+      "options": [
+        "strings: C uses NUL-terminated arrays; Rust String is ptr+len+cap and &str is a fat pointer",
+        "array bounds: C is UB; Rust panics",
+        "thread safety: C relies on discipline/sanitizers; Rust enforces Send/Sync at compile time",
+        "OOM: C malloc returns NULL; Rust aborts (unless try_reserve)"
+      ],
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanations": [
+        "Correct: C strings are \\0-terminated byte arrays; Rust String owns ptr+len+cap, &str borrows as a fat pointer.",
+        "Correct: OOB in C is UB; safe Rust bounds-checks and panics.",
+        "Correct: C thread safety is convention + TSan; Rust encodes it in Send/Sync.",
+        "Correct: malloc returns NULL on OOM (check it!); Rust's default allocation aborts on OOM."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-bug-01",
+      "topic": "C: spot the bug",
+      "language": "C",
+      "type": "spot_bug",
+      "prompt": "List at least 2 problems in this code.",
+      "code": "void copy(char *dst, const char *src) {\n    while (*src)\n        *dst++ = *src++;\n    *dst = '\\0';\n}\n\nint main(void) {\n    char buf[8];\n    copy(buf, \"Hello, beautiful world\");\n    puts(buf);\n}",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "(1) No bound on the copy: dst is 8 bytes but the source is 22 chars -> stack buffer overflow (the classic CVE shape). Take a destination size and stop at it (snprintf / strlcpy-style). (2) The signature gives the caller no way to detect truncation, so the API cannot report that the string was cut."
+    },
+    {
+      "id": "c-bug-02",
+      "topic": "C: spot the bug",
+      "language": "C",
+      "type": "spot_bug",
+      "prompt": "What is wrong with this function?",
+      "code": "char *make_greeting(const char *name) {\n    char greeting[64];\n    snprintf(greeting, sizeof greeting, \"Hello, %s!\", name);\n    return greeting;\n}",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "It returns a pointer to a stack array that dies when the function returns: a dangling pointer. Reading it (e.g. puts) is undefined behavior. Fix: malloc + snprintf and return the heap buffer (caller frees), or take a (dst, size) pair like snprintf does."
+    },
+    {
+      "id": "c-bug-03",
+      "topic": "C: spot the bug (fds and fork)",
+      "language": "C",
+      "type": "spot_bug",
+      "prompt": "Which fd mistake is hidden here, and what is one more issue?",
+      "code": "int fd = open(\"data.txt\", O_WRONLY);\nif (fork() == 0) {\n    execlp(\"sort\", \"sort\", \"data.txt\", NULL);\n}\nwait(NULL);\nunlink(\"data.txt\");\nprintf(\"done\\n\");",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "(1) open's return is never checked and fd is never closed: fd leak every run. (2) The child inherits the still-open data.txt descriptor; fds survive exec unless O_CLOEXEC. (3) execlp's return is not checked: on failure the child continues running the parent's code, so it also calls wait/unlink and prints 'done' twice. Also: sort's output goes to the terminal, not back into the file."
+    },
+    {
+      "id": "c-bug-04",
+      "topic": "C: spot the bug (off-by-one)",
+      "language": "C",
+      "type": "spot_bug",
+      "prompt": "What is wrong here?",
+      "code": "int *p = malloc(10 * sizeof(int));\nfor (int i = 0; i <= 10; i++)\n    p[i] = i;",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "Off-by-one: i <= 10 writes p[10], one past the end of the 10-element allocation — heap overflow, UB, often silent. Also: no NULL check on malloc, and no free(p) afterwards."
+    },
+    {
+      "id": "c-bug-05",
+      "topic": "C: spot the bug (loop)",
+      "language": "C",
+      "type": "fill_blanks",
+      "prompt": "The programmer wanted to iterate the loop in reverse. What is the bug, and how would you rewrite the loop?",
+      "code": "int nums[] = {1, 2, 3, 4, 5};\nsize_t len = sizeof(nums)/sizeof(nums[0]);\n\nfor (size_t i = len - 1; i >= 0; i--) {\n    printf(\"%d\\n\", nums[i]);\n}",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": [
+        {
+          "label": "the bug",
+          "options": [
+            "size_t is unsigned: when i reaches 0, i-- wraps to SIZE_MAX, so i >= 0 is always true -> out-of-bounds read / runaway loop",
+            "printf format is wrong",
+            "len is off by one",
+            "nothing, it is correct"
+          ],
+          "correct": 0,
+          "explanation": "Unsigned underflow: i >= 0 is always true for size_t, so after i=0 the loop runs off the array."
+        },
+        {
+          "label": "the rewrite",
+          "options": [
+            "for (size_t i = len; i-- > 0; ) { ... }  (or use a signed loop variable)",
+            "for (size_t i = len - 1; i > 0; i--) { ... }",
+            "while (1) { break; }",
+            "for (size_t i = 0; i < len; i++) { ... } and reverse the output"
+          ],
+          "correct": 0,
+          "explanation": "for (size_t i = len; i-- > 0;) iterates len-1 .. 0 safely with unsigned types; a signed loop variable also works."
+        }
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "c-write-01",
+      "topic": "C: write code",
+      "language": "C",
+      "type": "write_code",
+      "prompt": "Write from memory: a main that opens data.txt for reading and prints an error to stderr if it fails. Use FILE* and fopen.",
+      "code": null,
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "#include <stdio.h>\nint main(void) {\n    FILE *f = fopen(\"data.txt\", \"r\");\n    if (!f) {\n        fprintf(stderr, \"couldn't open data.txt\\n\");\n        return 1;\n    }\n    fclose(f);\n    return 0;\n}"
+    },
+    {
+      "id": "c-write-02",
+      "topic": "C: write code",
+      "language": "C",
+      "type": "write_code",
+      "prompt": "Write from memory: declare a struct Point { int x, y; }, allocate one with malloc, set fields via a pointer, free it.",
+      "code": null,
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "typedef struct { int x, y; } Point;\nPoint *p = malloc(sizeof *p);   // check p != NULL!\np->x = 1; p->y = 2;\nfree(p);"
+    },
+    {
+      "id": "c-write-03",
+      "topic": "C: write code",
+      "language": "C",
+      "type": "write_code",
+      "prompt": "Write from memory: (a) a macro ABS(x) that is safe against precedence bugs; (b) spawn `ls -l` in a child with fork + execlp and have the parent wait for it.",
+      "code": null,
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "ABS: #define ABS(x) ((x) < 0 ? -(x) : (x))\n\nfork/exec:\n#include <unistd.h>\n#include <sys/wait.h>\nint main(void) {\n    if (fork() == 0) {\n        execlp(\"ls\", \"ls\", \"-l\", (char *)NULL);\n        _exit(1);            // exec only returns on failure\n    }\n    wait(NULL);\n    return 0;\n}"
+    },
+    {
+      "id": "rust-write-01",
+      "topic": "Rust: write code",
+      "language": "Rust",
+      "type": "write_code",
+      "prompt": "Write from memory: fn count_positive(v: &[i32]) -> usize using an iterator chain.",
+      "code": null,
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "fn count_positive(v: &[i32]) -> usize {\n    v.iter().filter(|x| **x > 0).count()\n}"
+    },
+    {
+      "id": "rust-write-02",
+      "topic": "Rust: write code",
+      "language": "Rust",
+      "type": "write_code",
+      "prompt": "Write from memory: (a) a struct Rect { w: f64, h: f64 } with a trait Area implemented for it; (b) a Vec<&dyn Animal> holding two different types that share a trait.",
+      "code": null,
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "struct Rect { w: f64, h: f64 }\ntrait Area { fn area(&self) -> f64; }\nimpl Area for Rect {\n    fn area(&self) -> f64 { self.w * self.h }\n}\n\n// dyn: elements of Vec<&dyn Animal> are fat pointers (data + vtable)\ntrait Animal { fn speak(&self) -> String; }\nstruct Cat; struct Dog;\nimpl Animal for Cat { fn speak(&self) -> String { \"meow\".into() } }\nimpl Animal for Dog { fn speak(&self) -> String { \"woof\".into() } }\nfn main() {\n    let animals: Vec<&dyn Animal> = vec![&Cat, &Dog];\n    for a in animals { println!(\"{}\", a.speak()); }\n}"
+    },
+    {
+      "id": "c-write-04",
+      "topic": "C: write code (polymorphism)",
+      "language": "C",
+      "type": "write_code",
+      "prompt": "Write from memory: the switch-on-tag dispatch for a Shape union (type-code variant of polymorphism in C).",
+      "code": null,
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "enum { SHAPE_CIRCLE, SHAPE_RECT };\ntypedef struct {\n    int type;\n    union {\n        struct { double r; } circle;\n        struct { double w, h; } rect;\n    };\n} Shape;\ndouble Shape_area(const Shape *s) {\n    switch (s->type) {\n        case SHAPE_CIRCLE: return 3.14159 * s->circle.r * s->circle.r;\n        case SHAPE_RECT:   return s->rect.w * s->rect.h;\n    }\n    return 0;\n}\n// The tag must be the first member so all variants stay layout-compatible (offsetof)."
+    },
+    {
+      "id": "c-fmt-01",
+      "topic": "C: printf format string safety",
+      "language": "C",
+      "type": "mcq",
+      "prompt": "Which printf call is corrupt (security bug)?",
+      "code": "printf(user_input);",
+      "options": [
+        "printf(\"%s\", \"hi\")",
+        "printf(user_input)",
+        "printf(\"%d\", 5)",
+        "puts(\"hi\")"
+      ],
+      "correct": [
+        1
+      ],
+      "explanations": [
+        "Wrong: a constant format string with matching args is safe.",
+        "Correct: user input as the format string allows %s/%n to read/write arbitrary memory (the classic format-string bug, e.g. the iPhone WiFi SSID exploit). Always printf(\"%s\", user_input).",
+        "Wrong: constant format, constant arg: safe.",
+        "Wrong: puts with a constant is safe."
+      ],
+      "model_answer": null
+    },
+    {
+      "id": "rust-move-01",
+      "topic": "Rust: move semantics",
+      "language": "Rust",
+      "type": "spot_bug",
+      "prompt": "Which line fails and why? Fix it in two different ways.",
+      "code": "fn owned(s: String) -> String { s }\nfn main() {\n    let s = String::from(\"hi\");\n    owned(s);\n    let t = s;      // moving again after the call\n    let u = owned(String::from(\"x\"));\n    println!(\"{u}\");\n}",
+      "options": null,
+      "correct": null,
+      "explanations": null,
+      "blanks": null,
+      "model_answer": "`let t = s;` fails: owned(s) took ownership by value, so s was moved at the call and is dead afterwards. Fixes: (1) pass a clone or a reference: owned(s.clone()), or change the signature to fn owned(s: &str); (2) take ownership back via the return value: let s = owned(s);"
+    }
+  ]
+}
