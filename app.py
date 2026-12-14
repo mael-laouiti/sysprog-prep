@@ -33,6 +33,39 @@ div[data-testid="stAlert"] {{ border-radius: 6px; }}
 </style>
 """
 
+# Tab inserts 2 spaces, Shift+Tab dedents, inside any textarea (code answers).
+# Uses the native value setter so React picks up the change via the input event.
+TAB_INDENT_JS = """
+<script>
+(function () {
+  if (window.__tabIndentInstalled) return;
+  window.__tabIndentInstalled = true;
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var el = e.target;
+    if (!el || el.tagName !== 'TEXTAREA') return;
+    e.preventDefault();
+    var start = el.selectionStart, end = el.selectionEnd;
+    var val = el.value;
+    var newVal, caret;
+    if (e.shiftKey) {
+      var lineStart = val.lastIndexOf('\\n', start - 1) + 1;
+      var remove = val.slice(lineStart, lineStart + 2) === '  ' ? 2 : (val[lineStart] === ' ' ? 1 : 0);
+      newVal = val.slice(0, lineStart) + val.slice(lineStart + remove);
+      caret = Math.max(lineStart, start - remove);
+    } else {
+      newVal = val.slice(0, start) + '  ' + val.slice(end);
+      caret = start + 2;
+    }
+    var setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value').set;
+    setter.call(el, newVal);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.selectionStart = el.selectionEnd = caret;
+  }, true);
+})();
+</script>
+"""
+
 TYPE_LABELS = {
     "mcq": "Multiple choice",
     "multi": "Select all that apply",
@@ -310,6 +343,7 @@ def results_screen():
 def main():
     st.set_page_config(page_title="ITS8020 Study App", page_icon="❄", layout="centered")
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+    st.markdown(TAB_INDENT_JS, unsafe_allow_html=True)
     if "bank" not in st.session_state:
         st.session_state.bank = load_bank()
     if "phase" not in st.session_state:
